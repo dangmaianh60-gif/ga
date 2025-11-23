@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Gallium (Ga)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#1a0f46,#2e1d62,#48308a,#1a0f46);
+    background-size:300% 300%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    padding-bottom:50px;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    margin-top:30px;
+    font-size:42px;
+    text-shadow:0 0 18px #c29dff;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 25px rgba(200,150,255,0.25);
+    backdrop-filter:blur(10px);
+}
+.section-title{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#e0c1ff;
+    text-shadow:0 0 8px #f4e6ff;
+}
+
+/* Atom */
+.atom-container{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.atom{
+    position:relative;
+    width:550px;
+    height:550px;
+}
+.nucleus{
+    position:absolute;
+    width:140px;height:140px;
+    background:#e6d0ff;
+    color:black;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 0 25px #f4e6ff;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid rgba(255,255,255,0.35);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+.electron{
+    width:16px;height:16px;
+    background:#f1cfff;
+    border-radius:50%;
+    position:absolute;
+    top:-8px;left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 10px #ffe6ff;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.orbit.k{width:160px;height:160px;top:195px;left:195px;animation-duration:4s;}
+.orbit.l{width:260px;height:260px;top:145px;left:145px;animation-duration:6s;}
+.orbit.m{width:360px;height:360px;top:95px;left:95px;animation-duration:8s;}
+.orbit.n{width:460px;height:460px;top:45px;left:45px;animation-duration:11s;}
+
+</style>
+</head>
+
+<body>
+
+<h1>Nguyên tố Gallium (Ga)</h1>
+
+<!-- Thông tin cơ bản -->
+<div class="card">
+<div class="section-title">Thông tin cơ bản</div>
+<p><b>Kí hiệu:</b> Ga</p>
+<p><b>Tên tiếng Việt:</b> Gali</p>
+<p><b>Tên tiếng Anh:</b> Gallium</p>
+<p><b>Phiên âm:</b> /ˈɡæliəm/</p>
+<p><b>Số hiệu nguyên tử:</b> 31</p>
+<p><b>Nguyên tử khối:</b> 69.72</p>
+<p><b>Độ âm điện:</b> 1.81</p>
+<p><b>Nhóm:</b> IIIA (13)</p>
+<p><b>Chu kì:</b> 4</p>
+<p><b>Cấu hình electron:</b> [Ar] 3d¹⁰ 4s² 4p¹</p>
+<p><b>Số oxi hóa:</b> +1, +3</p>
+</div>
+
+<!-- Phát âm -->
+<div class="card">
+<div class="section-title">Phát âm</div>
+<button onclick="speak('Gallium','en-GB')">Anh - UK</button>
+<button onclick="speak('Gallium','en-US')">Anh - US</button>
+<button onclick="speak('Gali','vi-VN')">Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text,lang){
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    speechSynthesis.speak(u);
+}
+</script>
+
+<!-- Electron Model -->
+<div class="card">
+<div class="section-title">Mô hình nguyên tử — Electron động</div>
+
+<div class="atom-container">
+<div class="atom">
+
+<div class="nucleus">Ga<br>Z=31</div>
+
+<!-- K -->
+<div class="orbit k">
+<script>
+let K=document.currentScript.parentNode;
+for(let i=0;i<2;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*180}deg) translateX(80px)`;
+    K.appendChild(e);
+}
+</script>
+</div>
+
+<!-- L (8e) -->
+<div class="orbit l">
+<script>
+let L=document.currentScript.parentNode;
+for(let i=0;i<8;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*45}deg) translateX(130px)`;
+    L.appendChild(e);
+}
+</script>
+</div>
+
+<!-- M (18e) -->
+<div class="orbit m">
+<script>
+let M=document.currentScript.parentNode;
+for(let i=0;i<18;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*(360/18)}deg) translateX(180px)`;
+    M.appendChild(e);
+}
+</script>
+</div>
+
+<!-- N (3e) -->
+<div class="orbit n">
+<script>
+let N=document.currentScript.parentNode;
+for(let i=0;i<3;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${i*120}deg) translateX(230px)`;
+    N.appendChild(e);
+}
+</script>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Tính chất vật lí -->
+<div class="card">
+<div class="section-title">Tính chất vật lí</div>
+<ul>
+<li>Kim loại màu trắng bạc.</li>
+<li>Nhiệt độ nóng chảy cực thấp: 29.8°C (tan chảy trong tay).</li>
+<li>Dễ tạo gương trên thủy tinh.</li>
+<li>Dạng rắn giòn, dạng lỏng không độc như Hg.</li>
+</ul>
+</div>
+
+<!-- Tính chất hóa học -->
+<div class="card">
+<div class="section-title">Tính chất hóa học</div>
+<ul>
+<li>Ga là kim loại hoạt động yếu.</li>
+<li>Tác dụng với axit:  
+2Ga + 6HCl → 2GaCl₃ + 3H₂</li>
+<li>Tác dụng với oxi:  
+4Ga + 3O₂ → 2Ga₂O₃</li>
+<li>Tác dụng với kiềm:  
+2Ga + 2NaOH + 6H₂O → 2Na[Ga(OH)₄] + 3H₂</li>
+</ul>
+</div>
+
+<!-- Ứng dụng -->
+<div class="card">
+<div class="section-title">Ứng dụng</div>
+<ul>
+<li>Sản xuất chip bán dẫn GaAs, GaN.</li>
+<li>Dùng trong đèn LED xanh lam & tím.</li>
+<li>Làm chất lỏng kim loại an toàn thay thế thủy ngân.</li>
+<li>Dùng trong nhiệt kế không thủy ngân.</li>
+</ul>
+</div>
+
+<!-- PTHH -->
+<div class="card">
+<div class="section-title">Phương trình hóa học tiêu biểu</div>
+<ul>
+<li>2Ga + 6HCl → 2GaCl₃ + 3H₂</li>
+<li>4Ga + 3O₂ → 2Ga₂O₃</li>
+<li>2Ga + 2NaOH + 6H₂O → 2Na[Ga(OH)₄] + 3H₂</li>
+</ul>
+</div>
+
+</body>
+</html>
